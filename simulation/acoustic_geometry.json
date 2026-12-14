@@ -1,0 +1,189 @@
+{
+  "units": "mm",
+  "driver_packages_provisional": true,
+  "selected_drivers": {
+    "DD": "PUI AR01032MR-3",
+    "BA": "Bellsing BRC310C90025",
+    "PZT": "USound UA-C0503-3T piezoelectric MEMS"
+  },
+  "branches": {
+    "DD": {
+      "length_mm": 5.601056152007614,
+      "bore_mm": 1.8,
+      "outer_mm": 2.45,
+      "centerline": [
+        [
+          -2.0,
+          -2.5,
+          -5.75
+        ],
+        [
+          -2.0,
+          -2.5,
+          -6.35
+        ],
+        [
+          -0.8,
+          -2.5,
+          -7.5
+        ],
+        [
+          0.1,
+          -2.55,
+          -8.12
+        ],
+        [
+          2.32,
+          -2.6,
+          -8.45
+        ]
+      ]
+    },
+    "BA": {
+      "length_mm": 7.929346275118951,
+      "bore_mm": 0.9,
+      "outer_mm": 1.45,
+      "centerline": [
+        [
+          3.25,
+          3.7,
+          -4.95
+        ],
+        [
+          3.65,
+          3.7,
+          -4.95
+        ],
+        [
+          3.85,
+          2.65,
+          -5.45
+        ],
+        [
+          3.6,
+          0.7,
+          -6.0
+        ],
+        [
+          2.9,
+          -0.9,
+          -7.25
+        ],
+        [
+          2.32,
+          -2.6,
+          -8.45
+        ]
+      ]
+    },
+    "PZT": {
+      "length_mm": 6.60050080587204,
+      "bore_mm": 1.2,
+      "outer_mm": 1.85,
+      "centerline": [
+        [
+          5.1,
+          -6.5,
+          -4.2
+        ],
+        [
+          5.0,
+          -6.2,
+          -5.1
+        ],
+        [
+          4.25,
+          -4.95,
+          -6.45
+        ],
+        [
+          3.35,
+          -3.75,
+          -7.65
+        ],
+        [
+          2.32,
+          -2.6,
+          -8.45
+        ]
+      ]
+    }
+  },
+  "nozzle": {
+    "length_mm": 8.784652435158888,
+    "bore_mm": 3.8
+  },
+  "boundary_faces": {
+    "DD": {
+      "center": [
+        -2.0,
+        -2.5,
+        -5.08
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "radius_mm": 4.2
+    },
+    "BA": {
+      "center": [
+        2.845,
+        3.7,
+        -4.95
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "radius_mm": 0.45
+    },
+    "PZT": {
+      "center": [
+        5.1,
+        -6.5,
+        -3.56
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "radius_mm": 0.6
+    },
+    "nozzle_exit": {
+      "center": [
+        5.03606797749979,
+        -2.6,
+        -16.804226065180615
+      ],
+      "normal": [
+        0.3090169943749474,
+        0.0,
+        -0.9510565162951535
+      ],
+      "radius_mm": 1.9
+    }
+  },
+  "source_plenums": {
+    "DD": {
+      "length_mm": 0.67,
+      "inlet_radius_mm": 4.2,
+      "outlet_radius_mm": 0.9
+    },
+    "BA": {
+      "length_mm": 0.405,
+      "bore_mm": 0.9
+    },
+    "PZT": {
+      "length_mm": 0.64,
+      "inlet_radius_mm": 0.6,
+      "outlet_radius_mm": 0.6
+    }
+  },
+  "junction_volume_mm3_approx": 18.816569198676063,
+  "air_volume_mm3": 145.57251131800726,
+  "unoccupied_cavity_mm3_approx": 1172.3236015440643
+}

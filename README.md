@@ -6,7 +6,7 @@
 
 `Design V4` · `simulated, not yet built or measured` · `$10K R&D funding`
 
-![Angosta One, exploded view of the V4 design](media/exploded.png)
+![Angosta One V4, turning and exploding into its parts](media/turntable.gif)
 
 ---
 
@@ -35,33 +35,20 @@ All Angosta figures are simulated. The comparison column is measured data for fi
 | Mids, upper mids | Bellsing BRC310C90025 balanced armature | R2 56 Ω + C1 4.7 µF series, R3 6.8 Ω shunt; **polarity reversed on purpose** |
 | Treble, air | USound UA-C0503-3T piezo MEMS, Ø5 mm | C2 220 nF series, R4 110 Ω shunt; no bias voltage |
 
-Each driver has its own sound channel to the nozzle. Two Knowles acoustic dampers tune the bass and BA paths, and a third sits behind a 0.8 mm faceplate vent.
+Each driver has its own sound channel to the nozzle, and three Knowles dampers do the acoustic tuning. One printed carrier holds everything, with **42 valid solids per ear and zero interference**. Two custom KiCad boards per ear pass ERC and DRC with 0 errors.
 
 <p>
-  <img src="media/schematic.png" width="49%" alt="Crossover schematic, KiCad">
-  <img src="media/pcb.png" width="49%" alt="Crossover and MEMS carrier boards rendered from Gerbers">
+  <img src="media/internals.png" width="49%" alt="V4 internals">
+  <img src="media/pcb.png" width="49%" alt="Crossover and MEMS carrier boards">
 </p>
-
-- **Two custom boards per ear, in KiCad:** a 7.1 × 9.9 mm, 0.6 mm crossover board and a 0.4 mm MEMS carrier. Both pass ERC and DRC with 0 errors and 0 unconnected pads.
-- **Circuit read back from the board files:** the netlist is checked against the acoustic model in a script, for both ears.
-
-![V4 internals: printed carrier, drivers, boards and 2-pin socket](media/internals.png)
-
-- **One printed carrier** holds all three drivers, the three sound channels and the board shelf. It plugs into the nozzle insert, so there are no loose tubes.
-- **42 valid solids per ear,** with zero interference in both build123d and Fusion. The carrier drops into the shell with ≥ 0.15 mm clearance.
-- **Recessed 0.78 mm 2-pin socket,** so a broken cable is replaceable.
-
-<img src="media/shell_fusion.png" width="420" align="right" alt="Shell and faceplate in Autodesk Fusion">
-
-**Shell:** 21 × 24 mm resin body with a carbon-twill face, a dark-red polygon rim and a raised faceted dragon. The vent is the only change to the shell or faceplate since V3.
-
-<br clear="right">
 
 ---
 
 ## How V1 became V4
 
 The first design looked strong in simulation. Benchmarking it against manufacturer curves and measured competitors showed it wasn't.
+
+![X-ray renders of V1 to V4 from each version's CAD](media/evolution.png)
 
 ![Scorecard, V1 to V4](media/scorecard.png)
 
@@ -76,12 +63,15 @@ The first design looked strong in simulation. Benchmarking it against manufactur
 
 ---
 
-## Method
+## Explore
 
-- **Acoustics:** a lossy transmission-line model of each sound channel, coupled to a complex-impedance crossover network and swept from 20 Hz to 40 kHz. Driver curves come from manufacturer datasheets.
-- **Benchmark:** five competitors (Sennheiser IE 200, Truthear Nova, Meze Alba, Letshuoer S12, Moondrop Kato), using multi-rig measurements from AutoEq.
-- **Uncertainty:** each result is a range across two MEMS source models, two ear couplers and the driver and part tolerances, not a single number.
-- **Tools:** Python (NumPy, SciPy), build123d, Autodesk Fusion, KiCad.
+| Folder | What's inside |
+|---|---|
+| [`cad/`](cad/README.md) | Turntable, exploded view, V1→V4 X-ray renders, Fusion shell |
+| [`pcb/`](pcb/README.md) | Board renders, schematic, parts list, design checks |
+| [`simulation/`](simulation/README.md) | The Python acoustic model, and its data. Rerun the whole V1→V4 scorecard with one command |
+
+**Method in one line:** a lossy transmission-line model of each sound channel, coupled to a complex-impedance crossover. It is benchmarked against 5 commercial IEMs (Sennheiser IE 200, Truthear Nova, Meze Alba, Letshuoer S12, Moondrop Kato) using AutoEq measurements, and every result is a range rather than a single number.
 
 ## Next
 
@@ -91,4 +81,4 @@ The first design looked strong in simulation. Benchmarking it against manufactur
 
 ---
 
-<sub>All Angosta One figures come from simulation and are not product specifications. Competitor figures are measured (AutoEq) or rated. CAD and board source files are kept private; this page shows renders only. · [echelisaudio.com](https://echelisaudio.com)</sub>
+<sub>All Angosta One figures come from simulation and are not product specifications. Competitor figures are measured (AutoEq) or rated. CAD and board source files are kept private and are shown as renders only. The simulation code and data are public. · [echelisaudio.com](https://echelisaudio.com)</sub>
